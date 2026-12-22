@@ -1,3 +1,4 @@
+
 import React from "react";
 
 const leftImages = [
@@ -16,69 +17,104 @@ const rightImages = [
 
 const VerticalTickerImage = () => {
   return (
-    <div className="w-full overflow-hidden relative mt-16">
-      {/* Section Title */}
-      <h3 className="text-center text-3xl lg:text-4xl font-extrabold text-purple-700 drop-shadow-md mb-8">
-        Special Moments
-      </h3>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
 
-      {/* Ticker Container */}
-      <div className="flex w-full h-[36rem] max-w-6xl mx-auto">
-        {/* Left Column */}
-        <div className="flex-1 flex flex-col overflow-hidden relative px-4">
-          <div className="animate-tickerUp absolute top-0 w-full">
-            {[...leftImages, ...leftImages].map((src, index) => (
-              <div
-                key={index}
-                className="h-64 flex items-center justify-center mb-4 transform transition-transform duration-500 hover:scale-105 hover:rotate-1"
-              >
-                <img
-                  src={src}
-                  alt={`Spot ${index + 1}`}
-                  className="h-60 w-full object-cover rounded-2xl shadow-xl hover:shadow-2xl"
-                />
-              </div>
-            ))}
+      {/* Heading */}
+      <div className="text-center mb-12">
+        <span className="text-purple-600 text-sm font-bold uppercase tracking-widest">
+          Memories and Experiences
+        </span>
+
+        <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mt-3">
+          Special <span className="text-purple-600">Moments</span>
+        </h2>
+
+        <p className="text-gray-500 mt-4 max-w-2xl mx-auto">
+          Every destination has a story. Explore beautiful moments and get
+          inspired for your next adventure.
+        </p>
+      </div>
+
+      {/* Image Gallery */}
+      <div className="relative max-w-5xl mx-auto">
+        <div className="grid grid-cols-2 gap-4 md:gap-8 h-[440px] sm:h-[550px] md:h-[620px] overflow-hidden">
+
+          {/* Left Column */}
+          <div className="relative overflow-hidden rounded-3xl">
+            <div className="animate-tickerUp absolute top-0 left-0 w-full">
+              {[...leftImages, ...leftImages].map((src, index) => (
+                <div key={index} className="h-56 sm:h-64 md:h-72 pb-4">
+                  <div className="relative h-full overflow-hidden rounded-2xl group">
+                    <img
+                      src={src}
+                      alt={`Travel destination ${index + 1}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column */}
+          <div className="relative overflow-hidden rounded-3xl">
+            <div className="animate-tickerDown absolute top-0 left-0 w-full">
+              {[...rightImages, ...rightImages].map((src, index) => (
+                <div key={index} className="h-56 sm:h-64 md:h-72 pb-4">
+                  <div className="relative h-full overflow-hidden rounded-2xl group">
+                    <img
+                      src={src}
+                      alt={`Travel memory ${index + 1}`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="w-4 bg-purple-100 mx-2 rounded-full"></div>
-
-        {/* Right Column */}
-        <div className="flex-1 flex flex-col overflow-hidden relative px-4">
-          <div className="animate-tickerDown absolute top-0 w-full">
-            {[...rightImages, ...rightImages].map((src, index) => (
-              <div
-                key={index}
-                className="h-64 flex items-center justify-center mb-4 transform transition-transform duration-500 hover:scale-105 hover:-rotate-1"
-              >
-                <img
-                  src={src}
-                  alt={`Moment ${index + 1}`}
-                  className="h-60 w-full object-cover rounded-2xl shadow-xl hover:shadow-2xl"
-                />
-              </div>
-            ))}
-          </div>
+        {/* Center Label */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 bg-white/90 backdrop-blur-md rounded-full px-5 py-3 shadow-xl border border-purple-100">
+          <span className="text-purple-700 font-bold text-sm md:text-base">
+            Explore • Experience • Remember
+          </span>
         </div>
       </div>
 
-      {/* CSS Animations */}
       <style>{`
         @keyframes tickerUp {
           0% { transform: translateY(0); }
           100% { transform: translateY(-50%); }
         }
+
         @keyframes tickerDown {
           0% { transform: translateY(-50%); }
           100% { transform: translateY(0); }
         }
+
         .animate-tickerUp {
-          animation: tickerUp 14s linear infinite;
+          animation: tickerUp 24s linear infinite;
         }
+
         .animate-tickerDown {
-          animation: tickerDown 14s linear infinite;
+          animation: tickerDown 24s linear infinite;
+        }
+
+        .animate-tickerUp:hover,
+        .animate-tickerDown:hover {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .animate-tickerUp,
+          .animate-tickerDown {
+            animation: none;
+          }
         }
       `}</style>
     </div>

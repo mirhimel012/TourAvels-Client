@@ -41,7 +41,7 @@ const Footer = () => {
 
         {/* Copyright */}
         <p className="text-gray-400 text-sm mt-4 text-center">
-          © 2025 TourAvels. All rights reserved.
+          © 2027 TourAvels. All rights reserved.
         </p>
       </div>
     </footer>
