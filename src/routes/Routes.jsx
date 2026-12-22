@@ -15,6 +15,7 @@ import About   from "../pages/About";
 import Contact from "../pages/Contact";
 import TourMaker from "../pages/TourMaker";
 import PrivateTourMaker from "../pages/PriveteTourMaker";
+import Travel from "../pages/Travel";
 
 const router = createBrowserRouter([
     {
@@ -39,6 +40,10 @@ const router = createBrowserRouter([
                 path: '/details/:id',
                 element: <Details></Details>,
                 loader: ({params}) => fetch(`https://tour-avels-server.vercel.app/touristsSpot/${params.id}`)
+            },
+            {
+                path: '/travel',
+                element: <Travel></Travel>,
             },
             {
                 path: '/addSpot',

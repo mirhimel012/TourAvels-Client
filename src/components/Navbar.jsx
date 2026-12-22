@@ -21,6 +21,7 @@ const Navbar = () => {
     { name: "Explore", to: "/explore" },
     { name: "Add Spot", to: "/addSpot" },
     { name: "My List", to: "/myList" },
+    { name: "Journey Journal", to: "/travel" },
     { name: "About", to: "/about" },
     { name: "Contact", to: "/contact" },
   ];
